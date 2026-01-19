@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECG Criticality Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Simple chart library for visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">🫀 CardioAI</div>
+            <h1>ECG Criticality Analysis</h1>
+            <p class="subtitle">Upload patient 12-Lead ECG data (PTB-XL) for instant AI-powered surgical assessment.</p>
+        </header>
+
+        <main>
+            <div class="upload-section" id="drop-area">
+                <input type="file" id="fileElem" accept=".csv,.txt" onchange="handleFiles(this.files)">
+                <div class="upload-content">
+                    <div class="icon">📁</div>
+                    <p>Drag & Drop ECG file here</p>
+                    <button class="btn-secondary" onclick="document.getElementById('fileElem').click()">Or Browse
+                        Files</button>
+                    <span class="file-hint">Supported: .csv (12 leads, 5000 samples)</span>
+                </div>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing Heart Rhythm...</p>
+            </div>
+
+            <div id="results" class="results-container hidden">
+                <div class="status-card" id="status-card">
+                    <span class="label">Condition</span>
+                    <h2 id="condition-text">Normal Rhythm</h2>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="label">Criticality</span>
+                        <div class="value" id="criticality-text">Low</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">Confidence</span>
+                        <div class="value" id="confidence-text">98.5%</div>
+                    </div>
+                    <div class="metric-card highlight-card" id="surgery-card">
+                        <span class="label">Surgery Recommended</span>
+                        <div class="value" id="surgery-text">NO</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="ecgChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
