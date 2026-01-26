@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+tensorflow-cpu
+pandas
+numpy
+jinja2
+aiofiles
+scipy
+
