@@ -2,9 +2,10 @@ fastapi
 uvicorn
 python-multipart
 tensorflow-cpu
-pandas
+pandas<3.0.0
 numpy
-jinja2
-aiofiles
+matplotlib
 scipy
-
+wfdb
+aiofiles
+jinja2
